@@ -1,0 +1,36 @@
+{
+  "name": "Job application cloud workspace",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [
+    6080
+  ],
+  "portsAttributes": {
+    "4318": {
+      "onAutoForward": "ignore"
+    },
+    "5901": {
+      "onAutoForward": "ignore"
+    },
+    "6080": {
+      "label": "Private browser desktop",
+      "onAutoForward": "notify"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "bash .devcontainer/setup-job-agent.sh",
+  "postStartCommand": "bash .devcontainer/start-job-agent.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.exclude": {
+          "**/private-profile.zip": true
+        }
+      }
+    }
+  }
+}
